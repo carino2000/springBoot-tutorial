@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tutorial.mapper.ReviewMapper">
+
+    <insert id="insertReview" parameterType="Review">
+        insert into review(comment, score) values (#{comment}, #{score})
+    </insert>
+
+
+    <select id="selectAllReviews" resultType="Review">
+        select * from review order by no asc
+    </select>
+    <select id="selectReviewByNo" parameterType="int" resultType="Review">
+        select * from review where no=#{no}
+    </select>
+
+
+</mapper>

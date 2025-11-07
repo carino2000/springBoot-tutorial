@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>review main</title>
+</head>
+<body>
+<h1>review main</h1>
+<h3>리뷰목록 <small th:text="'(' + ${total} + ')'">0</small></h3>
+<small th:text="|총 ${total}개의 리뷰가 있습니다|">0</small>
+
+<!--<div th:each="i : ${reviewList}">
+    <p>
+        <span th:text="|${i.comment}|"></span>
+        <span th:text="${i.score}"></span>
+    </p>
+</div>-->
+
+<div th:each="one : ${reviewList}"
+        style="display: flex; justify-content: space-between; margin: auto; width: 680px; padding: 10px 0; border-bottom: 1px darkgray solid">
+    <div th:text="${one.comment}">
+        여기 완전 맛도리.. 강추!
+    </div>
+    <div th:switch="${one.score}">
+        <span th:case="1">★</span>
+        <span th:case="1.5">★☆</span>
+        <span th:case="2">★★</span>
+        <span th:case="2.5">★★☆</span>
+        <span th:case="3">★★★</span>
+        <span th:case="3.5">★★★☆</span>
+        <span th:case="4">★★★★</span>
+        <span th:case="4.5">★★★★☆</span>
+        <span th:case="5">★★★★★</span>
+    </div>
+</div>
+
+<div>
+    <form action="/review/proceed" method="post">
+        <div>
+            리뷰 :
+            <input type="text" name="comment" id="comment" required/>
+        </div>
+        <div>
+            별점 :
+            <input type="number" name="score" id="score" min="0" max="5" step="0.5" required />
+        </div>
+        <div>
+            <button>리뷰 등록</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
