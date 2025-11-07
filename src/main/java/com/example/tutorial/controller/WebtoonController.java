@@ -19,7 +19,7 @@ public class WebtoonController {
     }
 
     @GetMapping("/list")
-    public String webtoonListGetHandler(@RequestParam String titleId) {
+    public String webtoonListGetHandler(@RequestParam(required = false) String titleId) {
         System.out.println("titleId: " + titleId);
 
         return "webtoon/list";
@@ -37,10 +37,10 @@ public class WebtoonController {
     }
 
     @GetMapping("/detail")
-    public String webtoonDetailGetHandler(@RequestParam(required = false) int titleId,
-                                          @RequestParam(required = false) int no,
-                                          @RequestParam(required = false) String week) {
-        System.out.println("!! titleId: " + titleId + " | no: " + no + " | week: " + week);
+    public String webtoonDetailGetHandler(@RequestParam(defaultValue = "-1") int titleId,
+                                          @RequestParam(defaultValue = "-1") int no,
+                                          @RequestParam(defaultValue = "") String week) {
+        System.out.println("titleId: " + titleId + " | no: " + no + " | week: " + week);
 
         return "webtoon/detail";
     }

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/band") //이거 해주면 이 클래스에 있는 모든 메서드 매핑에 "/band" 경로 추가
 public class BandController {
 
-    @GetMapping
+    @GetMapping("/band")
     public void bandGetHandler(){
         System.out.println("bandGetHandler called..");
     }

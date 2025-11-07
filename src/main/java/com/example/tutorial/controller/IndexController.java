@@ -10,6 +10,6 @@ public class IndexController {
 
     @GetMapping("/index")
     public void indexHandler(){
-        System.out.println("indexHandler called..");
+        System.out.println("indexHandler called...");
     }
 }
