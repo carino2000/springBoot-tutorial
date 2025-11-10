@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>result</title>
+</head>
+<body>
+<h1>result</h1>
+<p th:text="|맞힌문제 : ${correct}개|"></p>
+<div th:if="${wrong == 0}">
+    <p>모든 문제가 정답입니다!</p>
+</div>
+<div th:if="${wrong != 0}">
+    <p>오답풀이</p>
+    <div th:each="one : ${wrongProverb}"
+         style="margin: auto; width: 680px; padding: 10px 0; border-bottom: 1px darkgray solid">
+        <p th:text="${one.text}">속담</p>
+        <p th:text="${one.meaning}">뜻 풀이</p>
+    </div>
+</div>
+<a href="/proverb/game">
+    <button>재도전</button>
+</a>
+<a href="/proverb/main">
+    <button>메인 화면</button>
+</a>
+
+
+</body>
+</html>

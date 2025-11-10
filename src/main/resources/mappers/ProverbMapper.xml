@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tutorial.mapper.ProverbMapper">
+
+    <insert id="insertProverb" parameterType="Proverb">
+        insert into proverb(text, meaning) values(#{text}, #{meaning})
+    </insert>
+
+
+    <select id="selectAllProverbs" resultType="Proverb">
+        select * from proverb order by text asc
+    </select>
+    <select id="selectRandProverbList" resultType="Proverb">
+        select * from proverb order by rand()
+    </select>
+    <select id="selectProverbById" parameterType="int" resultType="Proverb">
+        select * from proverb where id=#{id}
+    </select>
+
+
+</mapper>

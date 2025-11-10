@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Proverb main</title>
+</head>
+<body>
+<h1>Proverb main</h1>
+
+<div>
+    <a href="/proverb/game">
+        <button>속담 맞추기</button>
+    </a>
+</div>
+
+<div th:each="one : ${proverbs}"
+     style="margin: auto; width: 680px; padding: 10px 0; border-bottom: 1px darkgray solid">
+    <div th:text="|속담 : ${one.text}|">
+        속담
+    </div>
+    <div th:text="|뜻 풀이 : ${one.meaning}|">
+        속담 의미
+    </div>
+</div>
+
+<div>
+    <form action="/proverb/proceed" method="post">
+        <div>
+            속담 :
+            <input type="text" name="text" id="text" required/>
+        </div>
+        <div>
+            뜻 풀이 :
+            <input type="text" name="meaning" id="meaning" required />
+        </div>
+        <div>
+            <button>속담 등록</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

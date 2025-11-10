@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>속담 게임</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<div class="min-h-screen flex flex-col items-center bg-gray-50 text-gray-800 p-6">
+
+    <h1 class="text-3xl font-bold mb-6">속담 게임</h1>
+
+    <div class="bg-white shadow-md rounded-2xl p-6 w-full max-w-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <span class="text-lg font-semibold">속담 입력</span>
+            <span id="timer" data-time="20"
+                  class="text-red-500 text-lg font-bold">00:20</span>
+        </div>
+
+        <form action="/proverb/game-proceed" method="post" class="space-y-6">
+            <div th:each="one : ${randProverbs}"
+                 class="border-b border-gray-300 pb-4">
+                <p th:text="|속담 뜻 : ${one.getMeaning()}|" class="mb-2 font-medium"></p>
+                <input type="text" id="answer" name="answer" required autocomplete="off"
+                       placeholder="속담을 입력하세요"
+                       class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+                <input type="hidden" name="question" th:value="${one.getText()}"/>
+                <input type="hidden" name="id" th:value="${one.getId()}"/>
+            </div>
+
+            <div class="flex justify-end">
+                <button type="submit" id="submitBt"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold shadow-md transition">
+                    제출하기
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    let schedule = -1;
+    function displayTimer() {
+        const $timer = document.getElementById("timer");
+        let time = $timer.dataset.time - 1;
+        if (time >= 0) {
+            $timer.dataset.time = time;
+            $timer.innerHTML = "00:" + (time >= 10 ? time : "0" + time);
+        } else {
+            window.alert("시간 종료");
+            document.getElementById("submitBt").disabled = true;
+            clearInterval(schedule);
+        }
+    }
+    schedule = setInterval(displayTimer, 1000);
+</script>
+</body>
+</html>
